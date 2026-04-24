@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Mãe na Direção | Rodrigão Seminovos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .card { transition: transform 0.2s; }
+        .card:hover { transform: translateY(-2px); }
+        .status-pill { padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+        .status-pending { background-color: #fef3c7; color: #92400e; }
+        .status-done { background-color: #dcfce7; color: #166534; }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Nav -->
+    <header class="bg-slate-900 text-white p-4 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="bg-red-600 p-2 rounded-lg">
+                    <i class="fas fa-car-side fa-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight">RODRIGÃO SEMINOVOS</h1>
+                    <p class="text-xs text-red-400 font-semibold uppercase tracking-widest">Mãe na Direção</p>
+                </div>
+            </div>
+            <div class="mt-4 md:mt-0 flex gap-4 text-sm font-medium">
+                <span class="flex items-center gap-1"><i class="far fa-calendar-alt"></i> 04/05 a 09/05</span>
+                <span id="current-date" class="bg-slate-800 px-3 py-1 rounded"></span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-6 lg:p-8">
+        
+        <!-- Summary Stats (Focado apenas em Parcerias) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 card md:col-start-1">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-sm text-slate-500 font-medium">Parcerias Ativas</p>
+                        <h3 class="text-2xl font-bold text-slate-800">3</h3>
+                    </div>
+                    <div class="bg-purple-100 p-2 rounded-lg text-purple-600"><i class="fas fa-handshake"></i></div>
+                </div>
+                <p class="text-[10px] mt-2 text-slate-400 italic">Restaurantes, Salões e Brindes</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 card">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-sm text-slate-500 font-medium">Status da Decoração</p>
+                        <h3 class="text-2xl font-bold text-slate-800">Em Planejamento</h3>
+                    </div>
+                    <div class="bg-pink-100 p-2 rounded-lg text-pink-600"><i class="fas fa-magic"></i></div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 card">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-sm text-slate-500 font-medium">Café da Manhã</p>
+                        <h3 class="text-2xl font-bold text-slate-800">09/05</h3>
+                    </div>
+                    <div class="bg-orange-100 p-2 rounded-lg text-orange-600"><i class="fas fa-coffee"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Coluna 1: Eventos e Cronograma -->
+            <div class="space-y-6">
+                <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-red-600 p-4 text-white font-bold flex items-center gap-2">
+                        <i class="fas fa-calendar-check"></i> Cronograma Crítico
+                    </div>
+                    <div class="p-4 space-y-4">
+                        <div class="flex items-start gap-3 border-l-4 border-slate-200 pl-3 py-1">
+                            <div class="text-xs font-bold text-slate-400 w-12 pt-1">04/05</div>
+                            <div>
+                                <h4 class="font-semibold text-slate-800 text-sm leading-tight">Início da Ação</h4>
+                                <p class="text-xs text-slate-500 italic">Brindes e prospecção ativa</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 border-l-4 border-red-500 pl-3 py-1 bg-red-50 rounded-r">
+                            <div class="text-xs font-bold text-red-600 w-12 pt-1">09/05</div>
+                            <div>
+                                <h4 class="font-semibold text-red-700 text-sm leading-tight">CAFÉ DA MANHÃ</h4>
+                                <p class="text-xs text-red-600 italic">Evento principal na loja</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="p-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
+                        <h3 class="font-bold text-slate-700 uppercase text-xs tracking-wider">Logística & Loja</h3>
+                        <i class="fas fa-store text-slate-400"></i>
+                    </div>
+                    <div class="p-4 space-y-3">
+                        <label class="flex items-center gap-3 p-2 hover:bg-slate-50 rounded cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 rounded border-gray-300 text-red-600 focus:ring-red-500">
+                            <span class="text-sm text-slate-700">Enfeitar a Loja</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-2 hover:bg-slate-50 rounded cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 rounded border-gray-300 text-red-600 focus:ring-red-500" checked>
+                            <span class="text-sm text-slate-700">Organizar Buffet Café (09/05)</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-2 hover:bg-slate-50 rounded cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 rounded border-gray-300 text-red-600 focus:ring-red-500">
+                            <span class="text-sm text-slate-700">Contratar Dia de Beleza (Mamães)</span>
+                        </label>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Coluna 2: Marketing & Conteúdo -->
+            <div class="space-y-6">
+                <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="p-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
+                        <h3 class="font-bold text-slate-700 uppercase text-xs tracking-wider">Conteúdo & Vídeos</h3>
+                        <i class="fas fa-video text-slate-400"></i>
+                    </div>
+                    <div class="p-4 space-y-4">
+                        <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-xs font-bold text-slate-600">VÍDEO PIX INDICAÇÃO</span>
+                                <span class="status-pill status-pending">Gravar</span>
+                            </div>
+                            <div class="text-xs text-slate-500">
+                                <strong>Pendente:</strong> Definir valor do Pix e gravar.
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-xs font-bold text-slate-600">RESGATE DE LEADS</span>
+                                <span class="status-pill status-pending">Iniciar</span>
+                            </div>
+                            <p class="text-[10px] text-slate-400">Tentativa de recuperação de leads antigos.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="p-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
+                        <h3 class="font-bold text-slate-700 uppercase text-xs tracking-wider">Regras de Brindes</h3>
+                        <i class="fas fa-award text-slate-400"></i>
+                    </div>
+                    <div class="p-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 rounded-full bg-red-500"></div>
+                                <span class="text-sm font-semibold">Mamães:</span>
+                                <span class="text-xs text-slate-600">Almoço/Jantar ou Beleza</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 rounded-full bg-slate-400"></div>
+                                <span class="text-sm font-semibold text-slate-500">Não-Mães:</span>
+                                <span class="text-xs text-slate-400 italic">Brinde Surpresa (Parceria)</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Coluna 3: Parcerias e Controle -->
+            <div class="space-y-6">
+                <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="p-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
+                        <h3 class="font-bold text-slate-700 uppercase text-xs tracking-wider">Gestão de Parcerias</h3>
+                        <i class="fas fa-handshake text-slate-400"></i>
+                    </div>
+                    <div class="p-0">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-slate-50 text-[10px] text-slate-400 uppercase">
+                                <tr>
+                                    <th class="px-4 py-2">Parceiro</th>
+                                    <th class="px-4 py-2">Tipo</th>
+                                    <th class="px-4 py-2 text-right">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr>
+                                    <td class="px-4 py-3 font-medium">Restaurante X</td>
+                                    <td class="px-4 py-3 text-slate-500">Jantar</td>
+                                    <td class="px-4 py-3 text-right text-green-600"><i class="fas fa-check-circle"></i></td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 font-medium">Salão de Beleza Y</td>
+                                    <td class="px-4 py-3 text-slate-500">Voucher</td>
+                                    <td class="px-4 py-3 text-right text-amber-500"><i class="fas fa-clock"></i></td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 font-medium">Parceiro Brinde</td>
+                                    <td class="px-4 py-3 text-slate-500">Surpresa</td>
+                                    <td class="px-4 py-3 text-right text-slate-300"><i class="fas fa-minus-circle"></i></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="p-4">
+                        <button class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg text-xs font-bold transition-colors">
+                            ADICIONAR PARCEIRO
+                        </button>
+                    </div>
+                </section>
+
+                <section class="bg-slate-900 rounded-xl shadow-lg p-6 text-white text-center">
+                    <i class="fas fa-bullhorn text-red-500 text-3xl mb-4"></i>
+                    <h3 class="font-bold text-lg">Meta do Momento</h3>
+                    <p class="text-sm text-slate-400 mt-2 mb-4">Confirmar parcerias para os brindes surpresa e gravar o vídeo do Pix.</p>
+                    <div id="countdown" class="text-xl font-mono text-red-400 font-bold"></div>
+                </section>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="mt-12 p-8 bg-white border-t border-slate-200 text-center text-slate-400 text-xs">
+        &copy; 2024 Rodrigão Seminovos - Campanha Mãe na Direção
+    </footer>
+
+    <script>
+        // Set current date
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('current-date').innerText = new Date().toLocaleDateString('pt-BR', options);
+
+        // Simple Countdown for May 9th
+        function updateCountdown() {
+            const targetDate = new Date('2024-05-09T08:00:00');
+            const now = new Date();
+            const diff = targetDate - now;
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const mins = Math.floor((diff / 1000 / 60) % 60);
+                document.getElementById('countdown').innerHTML = `Faltam ${days}d ${hours}h ${mins}m para o Café!`;
+            } else {
+                document.getElementById('countdown').innerHTML = "Ação em Andamento!";
+            }
+        }
+        
+        updateCountdown();
+        setInterval(updateCountdown, 60000);
+    </script>
+</body>
+</html>
